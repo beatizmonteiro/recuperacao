@@ -1,0 +1,69 @@
+<ion-header>
+  <ion-toolbar color="secondary">
+   <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" ></ion-back-button>
+    </ion-buttons>
+    <ion-title>Utilidades</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- VIA CEP -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Consultar CEP</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-item>
+        <ion-label position="floating">CEP</ion-label>
+        <ion-input [(ngModel)]="cep" placeholder="Ex: 23045010"></ion-input>
+      </ion-item>
+      <ion-button expand="block" (click)="buscarCEP()">Buscar</ion-button>
+
+      <div *ngIf="endereco">
+        <p><strong>Logradouro:</strong> {{ endereco.logradouro }}</p>
+        <p><strong>Bairro:</strong> {{ endereco.bairro }}</p>
+        <p><strong>Cidade/UF:</strong> {{ endereco.localidade }} / {{ endereco.uf }}</p>
+      </div>
+
+      <ion-text color="danger" *ngIf="erroCep">{{ erroCep }}</ion-text>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- IBGE -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Estados do Brasil (IBGE)</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-button expand="block" (click)="carregarEstados()">Carregar Estados</ion-button>
+      <ion-list *ngIf="estados.length">
+        <ion-item *ngFor="let e of estados">
+          {{ e.sigla }} - {{ e.nome }}
+        </ion-item>
+      </ion-list>
+      <ion-text color="danger" *ngIf="erroIbge">{{ erroIbge }}</ion-text>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- POKEAPI -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Pokemon Aleatório</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-button expand="block" (click)="buscarPokemon()">Buscar Pokémon</ion-button>
+
+      <div *ngIf="pokemon">
+        <p><strong>Nome:</strong> {{ pokemon.name }}</p>
+        <p><strong>Altura:</strong> {{ pokemon.height }}</p>
+        <p><strong>Peso:</strong> {{ pokemon.weight }}</p>
+        <img [src]="pokemon.sprites.front_default" alt="Imagem Pokémon">
+      </div>
+
+      <ion-text color="danger" *ngIf="erroPokemon">{{ erroPokemon }}</ion-text>
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>
